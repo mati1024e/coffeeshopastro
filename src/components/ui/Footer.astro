@@ -1,3 +1,28 @@
-<footer>
-    <h2>Footer</h2>
+---
+import FooterCard from "./FooterCard.astro";
+---
+
+<footer class="bg-coffee-900 pt-20">
+  <div class="max-w-7xl mx-auto mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <FooterCard heading="Ubicacion">
+        <p>Coffe Street39</p>
+        <p>Londers, UK </p>
+    </FooterCard>
+    
+    <FooterCard heading="Reservacion">
+        <p>Tel. 3850-9102</p>
+        <a href="tel:+569999999">Llamar</a>
+    </FooterCard>
+    
+    <FooterCard heading="Horario">
+        <p>Lun - jue: 11:00 - 22:00</p>
+        <p>Vie - Sab: 09:00 - 00:00</p>
+        <p>Domingo Cerrado</p>
+    </FooterCard>
+  </div>
+  <p class="py-10 text-center text-white text-sm">
+    Todos los derechos reservados. La Cafeteria 1939. &copy; {
+      new Date().getFullYear()
+    }
+  </p>
 </footer>

@@ -3,25 +3,26 @@ import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import { getPageWp } from "@/api/getPage";
 
-const data = await getPageWp("nosotros");
+const res = await getPageWp("nosotros");
+
 ---
 
 {
-  !data ? null : (
+  !res?.data ? null : (
     <Layout
       title="Nosotros"
-      subtitle={data.acf.subtitle}
-      bgImage={data.featured_images.full.url}
+      subtitle={res.data.acf.subtitle}
+      bgImage={res.data.featured_images.full.url}
     >
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <Picture 
-            src={data.featured_images.medium_large.url}
-            alt={`Imagen de  ${data.title.rendered}`}
-            width={data.featured_images.medium_large.width}
-            height={data.featured_images.medium_large.height}
+            src={res.data.featured_images.medium_large.url}
+            alt={`Imagen de  ${res.data.title.rendered}`}
+            width={res.data.featured_images.medium_large.width}
+            height={res.data.featured_images.medium_large.height}
             formats={['avif','webp']}
         />
-        <div class="text-xl space-y-3 mt-10 lg:mt-0" set:html={data.content.rendered}></div>
+        <div class="text-xl space-y-3 mt-10 lg:mt-0" set:html={res.data.content.rendered}></div>
       </div>
     </Layout>
   )

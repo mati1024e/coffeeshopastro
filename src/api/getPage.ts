@@ -1,12 +1,21 @@
-import { BaseWPSchema } from "@/types"
+import { BaseWPSchema, processPageSchema } from "@/types";
 
-const urlSlug = "http://coffeeshop.local/wp-json/wp/v2/pages?slug=nosotros"
-const urlMain = "http://coffeeshop.local/wp-json/wp/v2/pages?slug="
-export async function getPageWp(page:string){
-    // &_embed es para evitar un segundo llamado para conseguir la img urlMain+`${page}&_embed`
-   const dataFetch = await fetch(urlMain+`${page}`)
-   const json = await dataFetch.json()
-   const {data} = BaseWPSchema.safeParse(json[0])
+const url = import.meta.env.API_URL;
+const urlMain = `${import.meta.env.API_URL}/pages?slug=`;
+export async function getPageWp(page: string) {
+  // &_embed es para evitar un segundo llamado para conseguir la img urlMain+`${page}&_embed`
+  const dataFetch = await fetch(urlMain + `${page}`);
+  const json = await dataFetch.json();
+  let data;
+  switch (page) {
+    case "nosotros":
+      data = BaseWPSchema.safeParse(json[0]);
+      break;
 
-   return data
+    case "proceso":
+      data = processPageSchema.safeParse(json[0]);
+      break;
+  }
+
+  return data;
 }

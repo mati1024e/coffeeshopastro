@@ -2,7 +2,7 @@
 
 import { Picture,inferRemoteSize } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { getPageWp } from "@/api/getPage";
+import { getPageWp } from "@/api/services/getPage";
 
 
 const res = await getPageWp("proceso");

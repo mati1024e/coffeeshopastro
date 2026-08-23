@@ -1,9 +1,9 @@
 ---
 import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { getPageWp } from "@/api/getPage";
+import { getPageNosotros} from "@/api/services/getPage";
 
-const res = await getPageWp("nosotros");
+const {data} = await getPageNosotros()
 
 ---
 

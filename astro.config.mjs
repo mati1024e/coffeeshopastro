@@ -11,4 +11,5 @@ export default defineConfig({
     image:{
         domains:['coffeeshop.local']
     }
+    
 });

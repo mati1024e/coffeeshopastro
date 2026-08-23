@@ -1,0 +1,14 @@
+---
+import PostCard from "@/components/blog/PostCard.astro"
+import { getPosts } from "@/api/services/servicePosts"
+
+const data = await getPosts()
+
+---
+{!data ? null :
+data.map(post =>
+ <PostCard 
+    post={post}
+ /> 
+ )
+}

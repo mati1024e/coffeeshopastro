@@ -30,3 +30,34 @@ export const BaseWPSchema  =   z.object({
 
 
 })
+
+const processSchema = z.object({
+    title:z.string(),
+    description:z.string(),
+    image:z.string()
+})
+
+export const ProcessPageSchema = BaseWPSchema.extend({
+    acf:z.object({
+        subtitle:z.string()
+    }).catchall(processSchema)
+})
+
+const CategorySchemma= z.object({
+    name:z.string(),
+    slug:z.string()
+})
+
+const CategoriesSchema =z.array(CategorySchemma)
+
+//Con omit omite el acf de la BaseWPSchema
+export const PostSchema  = BaseWPSchema.omit({
+        acf:true
+}).extend({
+    date:z.string(),
+    category_details:CategoriesSchema
+})
+// Posts Schema  lo convierte en un arreglo que tiene que tener todo esos campos
+export const PostsSchema = z.array(PostSchema)
+
+export type Post = z.infer<typeof PostSchema>

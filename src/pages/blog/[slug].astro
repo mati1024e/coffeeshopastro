@@ -30,7 +30,7 @@ const {title,featured_images,date,category_details,content} =data
         />
         {
             category_details.map(cat =>(
-                <PostCategories name={cat.name} />
+                <PostCategories name={cat.name} slug={cat.slug} />
             ))
         }
         <Picture

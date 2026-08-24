@@ -44,10 +44,15 @@ export const ProcessPageSchema = BaseWPSchema.extend({
     }).catchall(processSchema)
 })
 
-const CategorySchemma= z.object({
+export const CategorySchemma= z.object({
+    id:z.number(),
     name:z.string(),
     slug:z.string()
 })
+
+export const CategoriaSlugSchema = z.array( CategorySchemma.pick({
+    slug:true
+}))
 
 const CategoriesSchema =z.array(CategorySchemma)
 

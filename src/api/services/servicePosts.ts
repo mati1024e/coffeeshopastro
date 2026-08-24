@@ -14,3 +14,4 @@ export async function getPostSlug(slug:string) {
   return data
   
 }
+

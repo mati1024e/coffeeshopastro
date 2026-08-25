@@ -1,4 +1,4 @@
-import { BaseWPSchema, ProcessPageSchema } from "@/types";
+import { BaseWPSchema, GalleryPageSchema, ProcessPageSchema } from "@/types";
 import { endPoints } from "../endpoint";
 import { fetchApiPageSlug } from "../instance";
 
@@ -18,5 +18,13 @@ export async function  getPageProceso(){
 export async function getPageBlog () {
   const dataApi =await fetchApiPageSlug(endPoints.proceso)
   const{data} =ProcessPageSchema.safeParse(dataApi) 
+  return data
+}
+
+export async function getPageGaleria() {
+  const dataApi = await fetchApiPageSlug(endPoints.galeria)
+  const {data} = GalleryPageSchema.safeParse(dataApi)
+
+  
   return data
 }

@@ -4,5 +4,6 @@ export const endPoints ={
     proceso: 'proceso',
     blog:'blog',
     nosotros:'nosotros',
-    categorias:'categories'
+    categorias:'categories',
+    galeria:'galeria'
 }

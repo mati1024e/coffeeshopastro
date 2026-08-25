@@ -1,19 +1,23 @@
 ---
+import GalleryGrid from "@/components/gallery/GalleryGrid.astro";
 import Layout from "../layouts/Layout.astro";
-import { getPageNosotros} from "@/api/services/servicesPage";
+import { getPageGaleria } from "@/api/services/servicesPage";
 
-const data = await getPageNosotros()
+const data = await getPageGaleria();
+if (!data) return Astro.redirect("/404");
+console.log(data)
 
 ---
 
-{
-  !data ? null : (
-    <Layout
-      title={data.title.rendered}
-      subtitle={data.acf.subtitle}
-      bgImage={data.featured_images.full.url}
-    >
 
-    </Layout>
-  )
-}
+<Layout
+    title={data.title.rendered}
+    subtitle={data.acf.subtitle}
+    bgImage={data.featured_images.full.url}
+>
+    <GalleryGrid  
+        gallery ={data.gallery}
+    />
+</Layout>
+  
+

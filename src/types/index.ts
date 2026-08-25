@@ -38,7 +38,7 @@ const gallerySchema = z.object({
 })
 
 export const GalleryPageSchema = BaseWPSchema.extend({
-    gallery:z.array(gallerySchema)
+    gallery: z.array(gallerySchema)
 })
 
 const processSchema = z.object({
@@ -76,3 +76,4 @@ export const PostSchema  = BaseWPSchema.omit({
 export const PostsSchema = z.array(PostSchema)
 
 export type Post = z.infer<typeof PostSchema>
+export type Gallery = z.infer<typeof gallerySchema >

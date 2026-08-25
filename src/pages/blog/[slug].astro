@@ -1,0 +1,49 @@
+---
+import {getPostSlug} from "@/api/services/servicePosts"
+import PostCategories from "@/components/blog/PostCategories.astro";
+import PostMeta from "@/components/blog/PostMeta.astro";
+import Layout from "@/layouts/Layout.astro";
+import { Picture } from "astro:assets";
+
+
+//Esto habilita  el render bajo demanda cuando el usuario solicita la pagina
+export const prerender = false 
+// console.log(Astro.params)
+const {slug} =  Astro.params
+if (!slug) {
+  return Astro.redirect("/404");
+}
+const data = await getPostSlug(slug)
+if(!data){
+    return Astro.redirect("/404");
+}
+const {title,featured_images,date,category_details,content} =data  
+---
+<Layout
+    title={title.rendered}
+    subtitle={title.rendered}
+    bgImage={featured_images.full.url}
+>
+    <article class="space-y-5 max-w-4xl mx-auto">
+        <PostMeta 
+            date={date}
+        />
+        {
+            category_details.map(cat =>(
+                <PostCategories name={cat.name} slug={cat.slug} />
+            ))
+        }
+        <Picture
+            src={featured_images.full.url}
+            alt={`Imagen del Post: ${title.rendered}`}
+            width={featured_images.full.width}
+            height={featured_images.full.height}
+            formats={['avif','webp']}
+            class="w-full"
+        />
+        <div set:html={content.rendered} class="text-lg space-y-3 mt-5">
+
+        </div>
+    </article>
+
+</Layout>

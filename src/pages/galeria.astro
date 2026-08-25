@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getPageNosotros} from "@/api/services/servicesPage";
+
+const data = await getPageNosotros()
+
+---
+
+{
+  !data ? null : (
+    <Layout
+      title={data.title.rendered}
+      subtitle={data.acf.subtitle}
+      bgImage={data.featured_images.full.url}
+    >
+
+    </Layout>
+  )
+}

@@ -32,6 +32,15 @@ export const BaseWPSchema  =   z.object({
 
 })
 
+const gallerySchema = z.object({
+    large:imageSchema,
+    full:imageSchema
+})
+
+export const GalleryPageSchema = BaseWPSchema.extend({
+    gallery:z.array(gallerySchema)
+})
+
 const processSchema = z.object({
     title:z.string(),
     description:z.string(),

@@ -24,7 +24,11 @@ export async function getPageBlog () {
 export async function getPageGaleria() {
   const dataApi = await fetchApiPageSlug(endPoints.galeria)
   const {data} = GalleryPageSchema.safeParse(dataApi)
+  return data
+}
 
-  
+export async function getPageMenu() {
+  const dataApi = await fetchApiPageSlug(endPoints.menu)
+  const {data} = BaseWPSchema.safeParse(dataApi)
   return data
 }

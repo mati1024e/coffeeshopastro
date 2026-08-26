@@ -7,3 +7,10 @@ export function formatDate(dateStr:string):string{
         day:'numeric'
     }).format(date)
 }
+
+export function formatMoney(money:number):string{
+    return new Intl.NumberFormat('es-Cl',{
+        style:'currency',
+        currency:'CLP'
+    }).format(money)
+}

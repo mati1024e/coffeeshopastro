@@ -6,5 +6,6 @@ export const endPoints ={
     nosotros:'nosotros',
     categorias:'categories',
     galeria:'galeria',
-    menu:'menu'
+    menu:'menu',
+    contacto:'contacto'
 }

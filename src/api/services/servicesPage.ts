@@ -1,4 +1,4 @@
-import { BaseWPSchema, GalleryPageSchema, ProcessPageSchema } from "@/types";
+import { BaseWPSchema, GalleryPageSchema, ProcessPageSchema,ContactPageSchema } from "@/types";
 import { endPoints } from "../endpoint";
 import { fetchApiPageSlug } from "../instance";
 
@@ -31,4 +31,12 @@ export async function getPageMenu() {
   const dataApi = await fetchApiPageSlug(endPoints.menu)
   const {data} = BaseWPSchema.safeParse(dataApi)
   return data
+}
+
+export async function getPageContacto() {
+  const dataApi = await fetchApiPageSlug(endPoints.contacto)
+  // const {data} = ContactPageSchema.safeParse(dataApi)
+  // console.log(dataApi)
+  
+  return dataApi
 }

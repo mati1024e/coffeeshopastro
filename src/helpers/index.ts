@@ -14,3 +14,7 @@ export function formatMoney(money:number):string{
         currency:'CLP'
     }).format(money)
 }
+
+export function nullToEmptyString(arg:unknown){
+    return arg ?? ''
+}
